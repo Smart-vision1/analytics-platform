@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Analytics - Git, GitHub and Deployment Guide</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0a0e1a; color: #e5e7eb; margin: 0; line-height: 1.65; }
+  .hero { background: linear-gradient(135deg, #0f172a, #1e293b); padding: 40px 24px; border-bottom: 1px solid #334155; }
+  .hero h1 { margin: 0 0 10px; font-size: 32px; }
+  .hero p { margin: 0; color: #94a3b8; max-width: 900px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  .phase { margin: 0 0 28px; background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; overflow: hidden; }
+  .phase-header { padding: 18px 20px; background: #111827; border-bottom: 1px solid #1e293b; }
+  .phase-header h2 { margin: 0 0 4px; font-size: 22px; }
+  .phase-header p { margin: 0; color: #94a3b8; }
+  .section { padding: 18px 20px; border-top: 1px solid #172033; }
+  .section:first-child { border-top: none; }
+  h3 { margin: 0 0 10px; font-size: 17px; color: #f8fafc; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px 22px; }
+  li { margin: 4px 0; }
+  code, pre { font-family: Consolas, monospace; }
+  pre { background: #020617; color: #7dd3fc; padding: 12px 14px; border-radius: 10px; overflow-x: auto; border: 1px solid #1e293b; }
+  .note { background: #0b2440; border: 1px solid #1d4ed8; border-radius: 10px; padding: 12px 14px; margin: 12px 0; color: #bfdbfe; }
+  .warn { background: #2a1603; border-color: #a16207; color: #fde68a; }
+  .danger { background: #2a0d0d; border-color: #b91c1c; color: #fecaca; }
+  .good { background: #0b2614; border-color: #15803d; color: #bbf7d0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { border-bottom: 1px solid #1e293b; text-align: left; padding: 10px; vertical-align: top; }
+  th { color: #93c5fd; font-size: 12px; text-transform: uppercase; }
+  .tags { margin-top: 16px; }
+  .tag { display: inline-block; background: #1e293b; color: #93c5fd; padding: 6px 10px; border-radius: 999px; margin: 4px 6px 0 0; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <h1>Analytics: Complete Git, GitHub, and Vercel Guide</h1>
+    <p>This guide is written for your first real project workflow. It explains what each step means, why we do it, what happens after, and how your local code becomes a live website.</p>
+  </div>
+</div>
+<div class="wrap">
+  <div class="phase">
+    <div class="phase-header">
+      <h2>1. Understand the 4 places your project lives</h2>
+      <p>This is the foundation. If this part is clear, Git stops feeling magical.</p>
+    </div>
+    <div class="section">
+      <h3>1. Your local folder</h3>
+      <p>Your real working project is on your laptop inside <code>D:\My work\tr-analytics</code>.</p>
+      <p>When you edit a file in VS Code and press Save, it changes only in that local folder first.</p>
+      <div class="note">Saving a file in VS Code does not automatically update GitHub and does not automatically update the live website.</div>
+    </div>
+    <div class="section">
+      <h3>2. Git</h3>
+      <p>Git is the version control system. It tracks changes and lets you create checkpoints called commits.</p>
+      <p>A commit means: "save this version of the project in history."</p>
+    </div>
+    <div class="section">
+      <h3>3. GitHub</h3>
+      <p>GitHub is the online copy of your Git project. Your repository is:</p>
+      <pre>https://github.com/your-username/tr-analytics</pre>
+      <p>GitHub updates only when you run <code>git push</code>.</p>
+    </div>
+    <div class="section">
+      <h3>4. Vercel</h3>
+      <p>Vercel connects to GitHub and builds your website from the code in that repo.</p>
+      <pre>VS Code change -&gt; Save file -&gt; git commit -&gt; git push -&gt; GitHub updated -&gt; Vercel deploys</pre>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>2. The 4 main Git commands you will use most</h2>
+      <p>These are your everyday commands. Learn these first.</p>
+    </div>
+    <div class="section">
+      <h3>git status</h3>
+      <pre>git status</pre>
+      <p><strong>Why:</strong> to ask Git what changed.</p>
+      <p><strong>What happens:</strong> Git lists modified, added, or deleted files. It does not change anything.</p>
+      <div class="note">This is your safest "what is going on?" command.</div>
+    </div>
+    <div class="section">
+      <h3>git add .</h3>
+      <pre>git add .</pre>
+      <p><strong>Why:</strong> to tell Git which changed files should go into the next commit.</p>
+      <p><strong>What happens:</strong> those files move into the staging area, which means "ready to commit."</p>
+    </div>
+    <div class="section">
+      <h3>git commit -m "message"</h3>
+      <pre>git commit -m "Fix daily monitor target flow"</pre>
+      <p><strong>Why:</strong> to save a checkpoint in your local Git history.</p>
+      <p><strong>What happens:</strong> Git stores that exact version on your machine with your message attached to it.</p>
+      <table>
+        <tr><th>Good commit messages</th><th>Bad commit messages</th></tr>
+        <tr><td><code>Fix target fetch in admin panel</code></td><td><code>update</code></td></tr>
+        <tr><td><code>Add Supabase target save flow</code></td><td><code>done</code></td></tr>
+        <tr><td><code>Improve daily monitor grouping</code></td><td><code>final</code></td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h3>git push</h3>
+      <pre>git push</pre>
+      <p><strong>Why:</strong> to upload your local commits to GitHub.</p>
+      <p><strong>What happens:</strong> GitHub receives the new code, and Vercel can deploy it.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>3. Your normal workflow after Claude or you change the code</h2>
+      <p>This is the sequence you will repeat again and again.</p>
+    </div>
+    <div class="section">
+      <h3>Step-by-step routine</h3>
+      <ol>
+        <li>Open the project in VS Code.</li>
+        <li>Make changes, or let Claude make changes.</li>
+        <li>Test locally if needed.</li>
+        <li>Run <code>git status</code> to see what changed.</li>
+        <li>Run <code>git add .</code> to stage the changes.</li>
+        <li>Run <code>git commit -m "clear message"</code> to save a checkpoint.</li>
+        <li>Run <code>git push</code> to upload to GitHub.</li>
+        <li>Check Vercel if you want the live website updated.</li>
+      </ol>
+      <pre>git status
+git add .
+git commit -m "Fix admin panel target loading"
+git push</pre>
+      <div class="note good">This is the safest repeatable workflow for your project right now.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>4. What "stage", "commit", and "push" really mean</h2>
+      <p>These 3 words confuse most beginners at first.</p>
+    </div>
+    <div class="section">
+      <ul>
+        <li><strong>Save file in VS Code:</strong> saves to the file on your laptop only.</li>
+        <li><strong>Stage with git add:</strong> tells Git, "include this in the next checkpoint."</li>
+        <li><strong>Commit:</strong> creates a checkpoint in local Git history.</li>
+        <li><strong>Push:</strong> uploads those commits to GitHub.</li>
+      </ul>
+      <div class="note">A very simple memory trick: Save = file, Commit = history, Push = internet.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>5. One-time setup commands you already used</h2>
+      <p>You usually do these only once for a repo.</p>
+    </div>
+    <div class="section">
+      <h3>Connect local project to GitHub</h3>
+      <pre>git remote add origin https://github.com/your-username/tr-analytics.git
+git branch -M main
+git push -u origin main</pre>
+      <p><strong>Why:</strong> Git needs to know which GitHub repo it should talk to.</p>
+      <p><strong>What happens:</strong> your local project becomes linked to that online repo.</p>
+    </div>
+    <div class="section">
+      <h3>How to check that connection later</h3>
+      <pre>git remote -v
+git branch</pre>
+      <p>If the remote URL is correct and the branch shows <code>main</code>, your setup is fine.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>6. Why .gitignore matters</h2>
+      <p>This file protects your repo from junk files and sensitive files.</p>
+    </div>
+    <div class="section">
+      <h3>Your .gitignore should contain at least this</h3>
+      <pre>node_modules/
+.env
+dist/
+build/
+.vercel/</pre>
+      <p><strong>Why:</strong></p>
+      <ul>
+        <li><code>node_modules/</code> is huge and auto-generated.</li>
+        <li><code>.env</code> contains environment values and should not be committed.</li>
+        <li><code>dist/</code> and <code>build/</code> are generated output folders.</li>
+        <li><code>.vercel/</code> is local Vercel metadata, not source code.</li>
+      </ul>
+      <div class="note warn">If sensitive values get exposed in a screenshot or commit, treat them as exposed and rotate them later.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>7. How GitHub and Vercel work together</h2>
+      <p>This explains how your code becomes a live website.</p>
+    </div>
+    <div class="section">
+      <h3>GitHub's job</h3>
+      <ul>
+        <li>Stores your code online.</li>
+        <li>Keeps project history.</li>
+        <li>Acts as the source that Vercel deploys from.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h3>Vercel's job</h3>
+      <ul>
+        <li>Reads the GitHub repo.</li>
+        <li>Runs the build for your React/Vite app.</li>
+        <li>Hosts the final website online.</li>
+      </ul>
+      <pre>Local code -> GitHub -> Vercel build -> Live website</pre>
+    </div>
+    <div class="section">
+      <h3>What happens after each new push</h3>
+      <ol>
+        <li>You push new code.</li>
+        <li>GitHub stores it.</li>
+        <li>Vercel notices the update.</li>
+        <li>Vercel starts a deployment.</li>
+        <li>If the build succeeds, the live site updates.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>8. Common situations and what you should do</h2>
+      <p>Use this section whenever you are unsure.</p>
+    </div>
+    <div class="section">
+      <h3>Situation: I changed code and want it online</h3>
+      <pre>git status
+git add .
+git commit -m "Describe the change"
+git push</pre>
+    </div>
+    <div class="section">
+      <h3>Situation: I changed code but do not want it online yet</h3>
+      <p>Just save your files, or commit locally and stop there. Do not run <code>git push</code> yet.</p>
+    </div>
+    <div class="section">
+      <h3>Situation: git status says "working tree clean"</h3>
+      <p>That means there is nothing new to commit right now.</p>
+    </div>
+    <div class="section">
+      <h3>Situation: I pushed but the website did not update</h3>
+      <p>Check Vercel. The push updated GitHub, but the deployment may have failed or still be running.</p>
+    </div>
+    <div class="section">
+      <h3>Situation: Claude changed code and I want to keep it</h3>
+      <p>Claude's changes are only local file changes until you commit and push them.</p>
+      <pre>git status
+git add .
+git commit -m "What Claude changed"
+git push</pre>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>9. When to commit</h2>
+      <p>Try to keep one commit = one understandable improvement.</p>
+    </div>
+    <div class="section">
+      <table>
+        <tr><th>Situation</th><th>Should you commit?</th><th>Reason</th></tr>
+        <tr><td>You fixed one real bug</td><td>Yes</td><td>That is a clear unit of work.</td></tr>
+        <tr><td>You completed one feature section</td><td>Yes</td><td>That is a meaningful checkpoint.</td></tr>
+        <tr><td>You changed one tiny label but are still mid-work</td><td>Usually wait</td><td>Not a useful checkpoint yet.</td></tr>
+        <tr><td>The feature is half-done and broken</td><td>Usually no</td><td>Better to finish or keep local first.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>10. Safe commands and dangerous commands</h2>
+      <p>This is important for protecting your work.</p>
+    </div>
+    <div class="section">
+      <h3>Safe commands for your current level</h3>
+      <pre>git status
+git add .
+git commit -m "message"
+git push
+git remote -v
+git branch</pre>
+    </div>
+    <div class="section">
+      <h3>Commands to avoid unless you fully understand them</h3>
+      <pre>git reset --hard
+git push --force
+git rebase
+git checkout -- .
+git clean -fd</pre>
+      <div class="note danger">These commands can remove work, rewrite history, or create confusion that is hard to recover from when you are still learning.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>11. The exact routine I recommend for Analytics</h2>
+      <p>This is the simplest good process for your project right now.</p>
+    </div>
+    <div class="section">
+      <ol>
+        <li>Work in VS Code.</li>
+        <li>Test locally.</li>
+        <li>Run <code>git status</code>.</li>
+        <li>Run <code>git add .</code>.</li>
+        <li>Run <code>git commit -m "clear message"</code>.</li>
+        <li>Run <code>git push</code>.</li>
+        <li>Check GitHub.</li>
+        <li>Check Vercel deployment.</li>
+        <li>Check the live site.</li>
+      </ol>
+      <pre>git status
+git add .
+git commit -m "Fix admin panel target controls"
+git push</pre>
+      <div class="note good">This is enough for now. You do not need advanced Git to keep moving.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>12. Final memory trick</h2>
+      <p>If you remember this, your workflow will stay clear.</p>
+    </div>
+    <div class="section">
+      <ul>
+        <li><strong>Save</strong> = file saved on laptop</li>
+        <li><strong>Commit</strong> = checkpoint saved in Git history</li>
+        <li><strong>Push</strong> = checkpoint uploaded to GitHub</li>
+        <li><strong>Deploy</strong> = website updated from GitHub</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>13. Quick cheat sheet</h2>
+      <p>Keep this part for everyday use.</p>
+    </div>
+    <div class="section">
+      <pre>git status
+git add .
+git commit -m "Describe what changed"
+git push</pre>
+      <p>Use this every time a meaningful piece of work is finished.</p>
+      <div class="tags">
+        <span class="tag">Local folder = working copy</span>
+        <span class="tag">Git = version history</span>
+        <span class="tag">GitHub = online repo</span>
+        <span class="tag">Vercel = live website</span>
+        <span class="tag">Commit = checkpoint</span>
+        <span class="tag">Push = upload</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>14. Full project setup path for Analytics</h2>
+      <p>This section brings back the practical deployment flow from your earlier guide.</p>
+    </div>
+    <div class="section">
+      <h3>Big picture flow</h3>
+      <ol>
+        <li>Run the project locally.</li>
+        <li>Push code to GitHub.</li>
+        <li>Import the repo into Vercel.</li>
+        <li>Add environment variables.</li>
+        <li>Deploy the website.</li>
+        <li>Add Azure redirect URIs so Microsoft login works.</li>
+        <li>Set up Supabase so Admin Panel and targets become proper database-driven features.</li>
+      </ol>
+      <div class="note">Think of this as two tracks running together: <strong>code deployment</strong> and <strong>data/backend setup</strong>.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>15. Local run -> GitHub -> Vercel</h2>
+      <p>This is the path that gets your code from laptop to live site.</p>
+    </div>
+    <div class="section">
+      <h3>Run locally first</h3>
+      <pre>npm install
+npm run dev</pre>
+      <p><strong>Why:</strong> before going live, you want to confirm the app at least loads and your code changes are not obviously broken.</p>
+      <p><strong>What happens:</strong> Vite runs a local development server, usually on <code>http://localhost:5173</code>.</p>
+    </div>
+    <div class="section">
+      <h3>Push to GitHub after good changes</h3>
+      <pre>git status
+git add .
+git commit -m "Describe what changed"
+git push</pre>
+      <p><strong>Why:</strong> GitHub is the source that Vercel deploys from.</p>
+    </div>
+    <div class="section">
+      <h3>Import into Vercel</h3>
+      <ol>
+        <li>Go to <code>vercel.com</code>.</li>
+        <li>Sign in using your GitHub account.</li>
+        <li>Choose <strong>Add New Project</strong>.</li>
+        <li>Select <strong>tr-analytics</strong>.</li>
+      </ol>
+      <p><strong>Why:</strong> this connects your GitHub repo to Vercel so each push can trigger a deployment.</p>
+    </div>
+    <div class="section">
+      <h3>Add environment variables in Vercel</h3>
+      <p>You need the same values your local app uses, but entered in Vercel's project settings.</p>
+      <table>
+        <tr><th>Name</th><th>Purpose</th></tr>
+        <tr><td><code>VITE_GOOGLE_SHEETS_API_KEY</code></td><td>Lets the app read Google Sheet data.</td></tr>
+        <tr><td><code>VITE_SHEET_ID</code></td><td>Tells the app which Google Sheet to read.</td></tr>
+        <tr><td><code>VITE_AZURE_CLIENT_ID</code></td><td>Used by Microsoft login.</td></tr>
+        <tr><td><code>VITE_AZURE_TENANT_ID</code></td><td>Used by Microsoft login authority.</td></tr>
+        <tr><td><code>VITE_SUPABASE_URL</code></td><td>Used when Supabase backend is connected.</td></tr>
+        <tr><td><code>VITE_SUPABASE_ANON_KEY</code></td><td>Public frontend key for Supabase access.</td></tr>
+      </table>
+      <div class="note warn">If a variable is missing in Vercel, the live site may build but fail at runtime, or build may fail depending on how the code uses it.</div>
+    </div>
+    <div class="section">
+      <h3>Deploy</h3>
+      <p>Once the environment variables are added, click <strong>Deploy</strong>.</p>
+      <p><strong>What happens:</strong> Vercel installs dependencies, builds the app, and gives you a live URL.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>16. Microsoft login setup in Azure</h2>
+      <p>This part is needed so the live website can sign in properly.</p>
+    </div>
+    <div class="section">
+      <h3>Why this is needed</h3>
+      <p>Azure AD needs to know which website URLs are allowed to receive the login response after Microsoft authentication.</p>
+      <div class="note">If this is not set, you usually get a redirect URI mismatch or sign-in failure.</div>
+    </div>
+    <div class="section">
+      <h3>What to add in Azure</h3>
+      <ol>
+        <li>Open Azure Portal.</li>
+        <li>Go to <strong>App registrations</strong>.</li>
+        <li>Open your app registration for Analytics.</li>
+        <li>Go to <strong>Authentication</strong>.</li>
+        <li>Add your Vercel URL as a <strong>Single-page application redirect URI</strong>.</li>
+        <li>Also add <code>http://localhost:5173</code> for local development.</li>
+      </ol>
+      <p><strong>Why localhost too:</strong> that keeps local testing possible while the live app also works.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>17. Supabase: what it is and why you need it</h2>
+      <p>This is the missing backend layer for proper target management.</p>
+    </div>
+    <div class="section">
+      <h3>What Supabase is</h3>
+      <p>Supabase is a hosted backend platform. For your project, the most important part is the database.</p>
+      <p>Right now some target logic still depends on local browser storage or temporary sheet data. Supabase is the step that makes target control central and reliable.</p>
+    </div>
+    <div class="section">
+      <h3>Why Supabase matters for Analytics</h3>
+      <ul>
+        <li>Targets should not depend on one browser's localStorage.</li>
+        <li>Admin Panel should control target values for everyone.</li>
+        <li>Daily Monitor should read the same central target data.</li>
+        <li>Leadership demo becomes more trustworthy when data control is centralized.</li>
+      </ul>
+      <div class="note good">For your current plan, Google Sheets can temporarily remain the sales data source, while Supabase becomes the target source of truth.</div>
+    </div>
+    <div class="section">
+      <h3>What you will need from Supabase</h3>
+      <ol>
+        <li>Create a Supabase project.</li>
+        <li>Copy the project URL.</li>
+        <li>Copy the anon public key.</li>
+        <li>Put those values into your local <code>.env</code>.</li>
+        <li>Put the same values into Vercel Environment Variables.</li>
+        <li>Create the required database tables.</li>
+      </ol>
+    </div>
+    <div class="section">
+      <h3>Where those values go locally</h3>
+      <pre>VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key</pre>
+      <p><strong>Why:</strong> your frontend code needs these values to talk to Supabase from the browser.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>18. What "connect Supabase to Admin Panel" really means</h2>
+      <p>This is the practical meaning in your project, not a generic definition.</p>
+    </div>
+    <div class="section">
+      <h3>Before Supabase</h3>
+      <ul>
+        <li>You type target values in Admin Panel.</li>
+        <li>They may sit in browser localStorage or temporary local logic.</li>
+        <li>Another browser or device may not have the same values.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h3>After Supabase</h3>
+      <ul>
+        <li>You type target values in Admin Panel.</li>
+        <li>The values get saved to Supabase database tables.</li>
+        <li>Daily Monitor reads those exact saved values.</li>
+        <li>Any authorized user opening the app sees the same target data.</li>
+      </ul>
+      <pre>Admin Panel -> Supabase -> Daily Monitor</pre>
+      <div class="note">That is the clean target flow you said you want, and it reduces margin of error.</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header">
+      <h2>19. The final complete mental model for your project</h2>
+      <p>This combines deployment, auth, and backend in one picture.</p>
+    </div>
+    <div class="section">
+      <pre>Code changes in VS Code
+-> Git commit
+-> Git push
+-> GitHub updated
+-> Vercel deploys website
+
+Live website
+-> Microsoft login through Azure
+-> Sales data from Google Sheets
+-> Target data from Supabase
+-> Admin Panel controls targets
+-> Daily Monitor reads saved targets</pre>
+      <p>This is the full system you are building toward.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

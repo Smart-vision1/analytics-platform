@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+dist/
+build/
+.vercel/
+.vite/
+.claude/
+supabase/.temp/
+*.local
+.DS_Store
